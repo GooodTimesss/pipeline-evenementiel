@@ -4,8 +4,7 @@
 > Valeurs alignées sur les tests du template (api/tests, worker/tests, tests/e2e.sh).
 > Toute modification passe par une PR relue par les rôles concernés.
 >
-> Validé par : API ☐ · Worker ☐ · Plateforme ☑ · CI & Ops ☐
-> Validé par : API ☐ · Worker ☐ · Plateforme ☐ · CI & Ops ☑
+> Validé par : API ☐ · Worker ☐ · Plateforme ☑ · CI & Ops ☑
 
 ## Ressources AWS (Floci)
 
