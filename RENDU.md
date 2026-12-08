@@ -4,7 +4,7 @@
 > membre**. Réponses courtes et précises : 3 à 6 lignes, avec une commande ou un extrait de
 > code quand c'est utile. Le post-mortem est rédigé ensemble.
 
-**Équipe** : … · **Dépôt** : https://github.com/GooodTimesss/pipeline-evenementiel · **Release** : `v1.0.0`
+**Équipe** : Nova Pipeline · **Dépôt** : https://github.com/GooodTimesss/pipeline-evenementiel · **Release** : `v1.0.0`
 
 ---
 
