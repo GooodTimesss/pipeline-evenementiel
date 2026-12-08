@@ -6,10 +6,10 @@
 
 | Login GitHub | Rôle(s) | Prénom Nom |
 |---|---|---|
-| @LOGIN_API | API | <nom prénom> |
-| @LOGIN_WORKER | Worker | <nom prénom> |
+| @Ahlclark07 | API | Ahmal SEIDOU |
+| @hpaziaud | Worker | Hassan PAZIAUD |
 | @GooodTimesss | Plateforme | Sadio SYLLA |
-| @LOGIN_OPS | CI & Ops | <nom prénom> |
+| @LIENOUBenycna | CI & Ops | LIENOU Benycna |
 
 <!--
 Règles :
