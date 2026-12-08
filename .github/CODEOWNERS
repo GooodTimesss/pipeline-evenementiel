@@ -5,7 +5,7 @@
 /api/                    @Ahlclark07
 
 # Rôle 2 — Worker
-/worker/                 @LOGIN_WORKER
+/worker/                 @hpaziaud
 
 # Rôle 3 — Plateforme
 /infra/                  @GooodTimesss
@@ -17,6 +17,6 @@
 /observability/          @LOGIN_OPS
 
 # Fichiers communs : toute l'équipe
-/docs/                   @Ahlclark07 @LOGIN_WORKER @GooodTimesss @LOGIN_OPS
-/tests/                  @Ahlclark07 @LOGIN_WORKER @GooodTimesss @LOGIN_OPS
-/RENDU.md                @Ahlclark07 @LOGIN_WORKER @GooodTimesss @LOGIN_OPS
+/docs/                   @Ahlclark07 @hpaziaud @GooodTimesss @LOGIN_OPS
+/tests/                  @Ahlclark07 @hpaziaud @GooodTimesss @LOGIN_OPS
+/RENDU.md                @Ahlclark07 @hpaziaud @GooodTimesss @LOGIN_OPS

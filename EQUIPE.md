@@ -7,7 +7,7 @@
 | Login GitHub | Rôle(s) | Prénom Nom |
 |---|---|---|
 | @Ahlclark07 | API | Ahmal SEIDOU |
-| @LOGIN_WORKER | Worker | <nom prénom> |
+| @hpaziaud | Worker | Hassan PAZIAUD |
 | @GooodTimesss | Plateforme | Sadio SYLLA |
 | @LOGIN_OPS | CI & Ops | <nom prénom> |
 
