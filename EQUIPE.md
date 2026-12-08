@@ -1,6 +1,6 @@
 # 👥 Équipe
 
-**Nom de l'équipe** : <nom de l'équipe>
+**Nom de l'équipe** : Nova Pipeline
 
 **Dépôt** : https://github.com/GooodTimesss/pipeline-evenementiel
 
