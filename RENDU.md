@@ -8,23 +8,23 @@
 
 ---
 
-## 1. Rôle API — @…
+## 1. Rôle API — @Ahlclark07
 
 **Q1.** Pourquoi `POST /upload` renvoie-t-il `202 Accepted` et pas `200 OK` ? Que doit faire le client ensuite ?
 
-> …
+> `202 Accepted` indique que le dépôt a bien été enregistré et mis en file d'attente, mais que le traitement (analyse du fichier et calcul SHA-256 par le worker) est **asynchrone** et n'est pas encore terminé, contrairement à un `200 OK`. Cela permet de répondre immédiatement même lors d'un pic de dépôts. Le client récupère le `job_id` retourné dans le JSON et interroge ensuite `GET /status/<job_id>` (polling) jusqu'à ce que le statut passe de `PENDING` à `DONE` (ou `FAILED`).
 
 **Q2.** Dans quel ordre l'API écrit-elle dans S3, DynamoDB et SQS ? Que se passerait-il si on envoyait le message SQS **avant** d'écrire `PENDING` ?
 
-> …
+> L'API écrit dans l'ordre strict : **1. S3** (`put_object`), **2. DynamoDB** (`put_item` avec `status: "PENDING"`), **3. SQS** (`send_message`). Si le message SQS était publié avant d'écrire `PENDING` dans DynamoDB, un worker rapide pourrait traiter le fichier et écrire `DONE` avant que l'API n'écrive `PENDING`, écrasant ainsi le résultat final (condition de course / *race condition*). De même, publier dans SQS avant S3 exposerait le worker à un fichier absent (`NoSuchKey`).
 
 **Q3.** Comment l'API obtient-elle ses identifiants AWS en compose, puis en Swarm ? Pourquoi garder un « repli » sur les variables d'environnement ?
 
-> …
+> La fonction `read_secret(name, env_var)` lit d'abord le fichier monté dans `/run/secrets/<name>` (mode **Swarm**, où Docker monte les secrets en mémoire). Si le fichier est absent (`FileNotFoundError`), elle se replie sur `os.environ.get(env_var)` (mode **compose** avec les identifiants factices Floci, ou tests unitaires `pytest`/`moto`). Garder ce repli permet d'utiliser exactement la même image et le même code en développement, en CI et en production Swarm sans branchement spécifique.
 
 **Q4.** Comparez `docker history` de votre image avant / après le multi-stage. Qu'est-ce qui a disparu de l'image finale, et pourquoi la taille ne baisse-t-elle pas autant qu'espéré ?
 
-> …
+> Avant le multi-stage, l'image basée sur `python:3.12.16-trixie` dépassait **1 Go** (toolchain complète, headers, cache `pip`). Après le passage au multi-stage sur `python:3.12.16-slim-trixie` (`pip --no-cache-dir`, copie uniquement de `/opt/venv` et `app.py`), `docker history` donne **195 Mo** (~134 Mo pour la base slim + ~61 Mo pour `/opt/venv`). La taille ne baisse pas davantage car les bibliothèques de base Debian/CPython restent nécessaires et `botocore` embarque les définitions JSON de l'ensemble des services AWS dans `/opt/venv`.
 
 ## 2. Rôle Worker — @…
 
