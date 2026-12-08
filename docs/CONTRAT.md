@@ -36,9 +36,11 @@
 | `job_id` | S | API | clé de partition |
 | `status` | S | API puis Worker | `PENDING` → `DONE` ou `FAILED` |
 | `filename` | S | API | nom d'origine du fichier |
+| `submitted_at` | S | API | date ISO 8601 (UTC) du dépôt |
 | `lines`, `words`, `bytes` | N | Worker | si `DONE` |
 | `sha256` | S | Worker | empreinte hexadécimale, si `DONE` |
 | `error` | S | Worker | si `FAILED` (ex. « fichier introuvable ») |
+| `processed_at` | S | Worker | date ISO 8601 (UTC) du traitement |
 
 ## API HTTP (port 8000)
 
@@ -46,7 +48,7 @@
 |---|---|---|
 | `POST /upload` | multipart, champ `file` | 202 `{"job_id": …}` · 400 si aucun fichier |
 | `GET /status/<job_id>` | — | 200 l'item DynamoDB · 404 si inconnu |
-| `GET /healthz` | — | 200 `{"status": "ok"}` · 503 si Floci injoignable |
+| `GET /healthz` | — | 200 `{"status": "ok", "version": "<APP_VERSION>"}` · 503 si Floci injoignable |
 | `GET /metrics` | — | 200, format Prometheus |
 
 ## Gestion des erreurs du worker
