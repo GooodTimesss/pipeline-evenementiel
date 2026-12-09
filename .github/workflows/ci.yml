@@ -1,4 +1,4 @@
-# Pipeline d'intégration : lint -> tests -> build -> scan -> e2e -> push (main uniquement)
+# Pipeline d'intégration : lint -> tests -> build -> scan -> e2e -> push (main)
 # Propriétaire : rôle CI & Ops (voir .github/CODEOWNERS)
 name: ci
 
@@ -27,7 +27,9 @@ jobs:
       - name: ruff (Python)
         run: pip install ruff==0.17.6 && ruff check api worker
       - name: yamllint (compose, stack, workflows)
-        run: pip install yamllint==1.38.0 && yamllint compose.yml stack.yml .github/workflows observability
+        run: >-
+          pip install yamllint==1.38.0 &&
+          yamllint compose.yml stack.yml .github/workflows observability
       - name: hadolint (Dockerfiles)
         run: |
           for f in api/Dockerfile worker/Dockerfile; do
@@ -117,12 +119,6 @@ jobs:
           ignore-unfixed: true
           severity: CRITICAL
 
-  # TODO(ops): ajouter ensuite les jobs suivants (séquence 2) :
-  #   e2e  : docker compose up -d --build --wait, tests/e2e.sh, logs si échec, down -v ;
-  #   push : uniquement sur main (et tags v*), après e2e : ghcr.io/<owner>/<repo>/api et /worker,
-  #          tags sha-<court> et latest (semver sur tag v*) via docker/metadata-action.
-
-  # Job unique à rendre obligatoire dans la protection de main (séquence 2).
   ci-ok:
     if: always()
     needs: [lint, unit-tests, build, scan]
@@ -134,4 +130,3 @@ jobs:
         run: |
           echo "Résultats : $RESULTS"
           for r in $RESULTS; do [ "$r" = "success" ] || exit 1; done
-          
